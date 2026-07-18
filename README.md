@@ -58,6 +58,10 @@ nano .env
 docker compose up -d --build
 ```
 
+Set `APP_UID` to the owner of the token file. Find it with `id -u` on the
+Docker host. This lets the non-root container read the mode-`600` secret
+without weakening its filesystem permissions.
+
 Validate the resolved configuration before starting:
 
 ```bash
@@ -67,6 +71,7 @@ docker compose config
 Example `.env`:
 
 ```dotenv
+APP_UID=1000
 HA_HOST=192.168.1.10
 MCP_BIND_IP=192.168.1.20
 MCP_PORT=3001

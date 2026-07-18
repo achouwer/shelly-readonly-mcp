@@ -1,6 +1,9 @@
 services:
   shelly-readonly-mcp:
-    build: .
+    build:
+      context: .
+      args:
+        APP_UID: "${APP_UID:-1000}"
     restart: unless-stopped
     init: true
     read_only: true
