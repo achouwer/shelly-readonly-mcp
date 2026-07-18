@@ -1,7 +1,6 @@
 services:
   shelly-readonly-mcp:
     build: .
-    container_name: shelly-readonly-mcp
     restart: unless-stopped
     init: true
     read_only: true
