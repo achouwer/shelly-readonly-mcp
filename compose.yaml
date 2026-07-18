@@ -1,0 +1,31 @@
+services:
+  shelly-readonly-mcp:
+    build: .
+    container_name: shelly-readonly-mcp
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    environment:
+      HA_HOST: "${HA_HOST:?Set HA_HOST in .env}"
+      HA_TOKEN_FILE: "/run/secrets/ha_token"
+      HA_INVENTORY_TTL: "${HA_INVENTORY_TTL:-600}"
+      HA_INVENTORY_CACHE: "/data/inventory.json"
+    secrets:
+      - ha_token
+    ports:
+      - "${MCP_BIND_IP:?Set MCP_BIND_IP in .env}:${MCP_PORT:-3001}:3001"
+    volumes:
+      - shelly-inventory:/data
+
+secrets:
+  ha_token:
+    file: "${HA_TOKEN_FILE_HOST:?Set HA_TOKEN_FILE_HOST in .env}"
+
+volumes:
+  shelly-inventory:

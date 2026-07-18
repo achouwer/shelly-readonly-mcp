@@ -1,0 +1,10 @@
+.venv/
+.agents/
+.codex/
+__pycache__/
+*.pyc
+.env
+secrets/
+*.zip
+inventory.json
+src/*.egg-info/
